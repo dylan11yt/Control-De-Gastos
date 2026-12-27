@@ -1,33 +1,78 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mis cuentas</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#1f6f5c">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#ffffff">
+<title>Mis cuentas</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--c:#1f6f5c;--on:#fff;--bg:#f4f6f5;--fg:#111;--card:#fff}
-*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;background:var(--bg);color:var(--fg)}
-header{background:var(--c);color:var(--on);padding:calc(16px + env(safe-area-inset-top)) 16px 20px;text-align:center}
-#logo{max-width:90px;max-height:90px;border-radius:14px}h1{font-size:2.2rem;margin:6px 0}
-main{max-width:520px;margin:auto;padding:12px}section{background:var(--card);color:var(--fg);border-radius:12px;padding:14px;margin-bottom:12px}
-input,select,button{font:inherit;padding:10px;border-radius:8px;border:1px solid #8886;width:100%;margin:4px 0;background:var(--card);color:var(--fg)}
-input[type=color]{height:56px;padding:4px}button{background:var(--c);color:var(--on);border:0;cursor:pointer}
-.r{display:flex;gap:8px}li{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #8883}li span{flex:1;overflow-wrap:anywhere}li button{width:auto}ul{list-style:none;padding:0}
-canvas{width:100%;max-width:300px;display:block;margin:auto;border:1px dashed #888;touch-action:none;cursor:move}[hidden]{display:none}
+:root{--ios:cubic-bezier(.32,.72,0,1);--c:#000;--on:#fff;--bg:#fff;--fg:#000}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{--page:color-mix(in srgb,var(--fg) 5%,var(--bg));--box:var(--bg);margin:0;font:16px/1.35 -apple-system,system-ui,sans-serif;background:var(--page);color:var(--fg);overflow-x:hidden}
+body.dark{--page:var(--bg);--box:color-mix(in srgb,var(--fg) 11%,var(--bg))}
+header,main{max-width:520px;margin:auto}header{display:flex;gap:10px;align-items:center;padding:calc(env(safe-area-inset-top) + 14px) 16px 8px}
+#titulo{flex:1;margin:0;font-size:2rem;letter-spacing:-.02em}
+main{padding:4px 16px calc(100px + env(safe-area-inset-bottom))}main>div{display:none}main>div.on{display:block;animation:lado .4s var(--ios)}
+h2{font-size:.82rem;font-weight:500;opacity:.55;margin:22px 16px 7px}
+section{background:var(--box);border-radius:14px;padding:6px 16px;overflow:hidden}
+input,select,button{font:inherit;width:100%;margin:4px 0;padding:12px;border:0;border-radius:12px;background:var(--page);color:var(--fg)}
+button{background:var(--c);color:var(--on);font-weight:600;cursor:pointer;border:1px solid color-mix(in srgb,var(--on) 35%,transparent);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}button:active{transform:scale(.96)}
+#mes,.fila input,.fila select,.fila button{width:auto}#buscar{background:#8882}input[type=range],input[type=file]{background:none;accent-color:var(--c)}
+input[type=color]{width:44px!important;height:44px;padding:0;background:none}input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border-radius:50%;border:1px solid #8886}
+#mas{width:38px;height:38px;padding:0;border-radius:50%;font-size:1.6rem;line-height:1}
+.card{background:linear-gradient(145deg,var(--c),color-mix(in srgb,var(--c) 72%,gray));color:var(--on);border-radius:22px;padding:18px 20px;box-shadow:0 12px 28px #0003}
+.cab,.fila{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
+#logo{max-height:48px;max-width:100px;border-radius:10px}#logo[src="icon-192.png"]{box-shadow:0 0 0 1px #8886}#saldo{font-size:2.5rem;margin:6px 0;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#res{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.85rem}#ojo{width:auto;margin-top:12px;padding:6px 14px;font-size:.8rem;border-radius:20px}.oculto #saldo,.oculto #res{filter:blur(10px)}
+ul{list-style:none;margin:0;padding:0}li{display:flex;align-items:center;gap:12px;padding:11px 0;position:relative;border-bottom:1px solid #8883}li:last-child{border:0}li span{flex:1;min-width:0;overflow-wrap:anywhere}li button{width:auto;margin:0;padding:6px 12px}small{display:block;opacity:.6}
+.mov li{cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .35s var(--ios),opacity .25s;animation:in .3s backwards}
+.mov li::after{content:"Eliminar";position:absolute;left:calc(100% + 16px);top:0;bottom:0;width:100vw;display:flex;align-items:center;padding-left:16px;background:#ff3b30;color:#fff}
+.mov li.fuera{transform:translateX(-110%)!important;opacity:0}.mov i{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:#8882;font-style:normal;font-weight:700}.mov b.in{color:#248a3d}
+.seg{display:flex;background:#8882;border-radius:10px;padding:2px;margin:8px 0}.seg button{margin:0;padding:7px;border:0;border-radius:8px;background:none;color:var(--fg);font-size:.9rem}.seg button.on{background:var(--box);box-shadow:0 1px 4px #0003}.dark .seg button.on{background:#636366}
+#p4 section button,#extra button,.txt,summary{background:none;color:var(--fg);border:0}#p4 section button{text-align:left;padding:12px 0}#p4 .fila button,#fijos button{width:auto}#elim,#fijos button{color:#ff3b30!important}summary{padding:12px 0;font-weight:600;cursor:pointer}
+.bar{height:8px;background:#8883;border-radius:9px;overflow:hidden;margin:4px 0 12px}.bar i{display:block;height:100%;background:var(--c);animation:grow .7s var(--ios)}.over i{background:#ff3b30}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:.75rem;padding:8px 0}.cal div{padding:4px 0;border-radius:8px;min-height:40px}
+canvas{width:100%;max-width:300px;display:block;margin:auto;border:1px dashed #888;border-radius:12px;touch-action:none;cursor:move}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;padding:4px 8px env(safe-area-inset-bottom);border-top:1px solid #8883;background:color-mix(in srgb,var(--box) 78%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+nav button{max-width:130px;padding:4px;background:none;border:0;color:#8e8e93;font-size:.7rem}nav button.on{color:var(--c)}
+nav svg{display:block;width:24px;height:24px;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.modal{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;background:#0006}.modal>div{width:100%;max-width:520px;max-height:92%;overflow:auto;margin:0 auto;padding:10px 20px calc(20px + env(safe-area-inset-bottom));background:var(--box);border-radius:28px 28px 0 0;animation:up .45s var(--ios)}
+.modal>div::before{content:"";display:block;width:36px;height:5px;margin:0 auto 8px;border-radius:3px;background:#8886}.modal h2{font-size:1.4rem;opacity:1;margin:8px 0}.cab .txt{width:auto;padding:0;font-weight:400}
+#monto{font-size:2.2rem;font-weight:700;text-align:center;background:none}
+#fijo{appearance:none;-webkit-appearance:none;width:51px;height:31px;margin:0;padding:0;border-radius:31px;background:#8885;position:relative;transition:.3s}#fijo::after{content:"";position:absolute;width:27px;height:27px;top:2px;left:2px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #0005;transition:.3s var(--ios)}#fijo:checked{background:#34c759}#fijo:checked::after{transform:translateX(20px)}
+#toast{position:fixed;z-index:15;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 14px;border-radius:16px;background:var(--c);color:var(--on);animation:in .3s}#toast button{width:auto}
+.pie{text-align:center;font-size:.8rem;opacity:.5;margin-top:24px}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}@keyframes grow{from{width:0}}@keyframes lado{from{opacity:0;transform:translateX(var(--dx,60px))}}@keyframes up{from{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#plista li{cursor:pointer}nav button{padding:4px 0}.linea{display:flex;gap:6px;align-items:center}.linea input{flex:1;min-width:0}.linea input:first-child{flex:2}.linea button{width:auto;background:none;border:0;color:#ff3b30}#ed h2{font-size:1rem}
+.papel{background:#fff;color:#000;border:1px solid #8884;border-radius:12px;padding:8px 16px;margin:8px 0}.papel div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #0001}.neg{font-weight:700}
 </style></head><body>
-<header><img id="logo" alt="Logo" hidden><h1 id="saldo"></h1><div id="res"></div></header>
+<header><h1 id="titulo">Resumen</h1><input type="month" id="mes" aria-label="Mes"><button id="mas" aria-label="Agregar movimiento">+</button></header>
 <main>
-<section><form id="f">
-<select id="tipo"><option value="1">Ingreso</option><option value="-1">Gasto</option></select>
-<input id="desc" placeholder="Descripción" required><input id="monto" type="number" step="0.01" min="0.01" placeholder="Monto" required>
-<input id="fecha" type="date" required><button id="ok">Guardar movimiento</button></form></section>
-<section><h2>Movimientos</h2><ul id="lista"></ul></section>
-<section><details><summary>Ajustes</summary>
-<h3>Color de la app</h3><input type="color" id="c">
-<h3>Color de fondo</h3><input type="color" id="bg">
-<h3>Logo</h3><input type="file" id="file" accept="image/*">
-<div id="editor" hidden><p>Arrastra para encuadrar.</p><canvas id="cv" width="300" height="300"></canvas>
-<label>Zoom<input type="range" id="z" min="0.2" max="4" step="0.01" value="1"></label>
-<label>Forma<select id="prop"><option value="1">Cuadrado</option><option value="1.777">Horizontal</option><option value="0.75">Vertical</option></select></label>
-<button id="rot" type="button">Girar 90°</button><button id="crop" type="button">Guardar recorte</button></div>
-<button id="edit">Editar logo</button><button id="del">Eliminar logo</button>
-<h3>Copia de respaldo</h3><button id="exp">Descargar respaldo</button><label>Restaurar<input type="file" id="imp" accept=".json"></label>
-</details></section></main>
+<div id="p1" class="on"><div class="card"><div class="cab"><span>Saldo</span><img id="logo" alt="Logo" hidden></div><h1 id="saldo"></h1><div id="res"></div><button id="ojo"></button></div>
+<h2>Recientes</h2><section><ul id="rec" class="mov"></ul></section>
+<div id="sdeu"><h2>Deudas</h2><section><ul id="deudas"></ul><details><summary>Anotar deuda</summary><form id="fd"><div class="seg" data-s="dt"><button type="button" data-v="1">Me deben</button><button type="button" data-v="-1">Debo</button></div><select id="dt" hidden><option value="1">Me deben</option><option value="-1">Debo</option></select><input id="dq" placeholder="Persona" required><input id="dn" type="number" step="0.01" min="0.01" inputmode="decimal" placeholder="Monto" required><button>Guardar deuda</button></form></details></section></div></div>
+<div id="p2"><input id="buscar" type="search" placeholder="Buscar"><div class="seg" data-s="ft"><button data-v="0">Todos</button><button data-v="1">Ingresos</button><button data-v="-1">Gastos</button></div><select id="ft" hidden><option value="0">Todos</option><option value="1">Ingresos</option><option value="-1">Gastos</option></select><section><ul id="lista" class="mov"></ul></section></div>
+<div id="p3"><h2>Resumen del mes</h2><section><div id="stats"></div><button id="share">Compartir resumen</button></section>
+<h2>Límite mensual de gastos</h2><section><input id="pres" type="number" min="0" placeholder="Límite de gastos"><div id="estado"></div></section>
+<h2>Meta de ahorro</h2><section><input id="meta" type="number" min="0" placeholder="Cuánto quieres juntar"><div id="metabox"></div></section>
+<h2>Calendario de gastos</h2><section><div id="cal" class="cal"></div></section>
+<h2>Por categoría</h2><section><div id="cats"></div></section><h2>Últimos 6 meses</h2><section><div id="meses"></div></section></div>
+<div id="p4"><h2>Apariencia</h2><section><label class="fila">Color de la app<input type="color" id="c"></label><label class="fila">Color de fondo<input type="color" id="bg"></label><button id="oscuro">Modo claro / oscuro</button></section>
+<h2>Logo</h2><section><input type="file" id="file" accept="image/*"><div id="editor" hidden><p>Arrastra para encuadrar.</p><canvas id="cv" width="300" height="300"></canvas><label>Zoom<input type="range" id="z" min="0.2" max="4" step="0.01" value="1"></label><label>Forma<select id="prop"><option value="1">Cuadrado</option><option value="1.777">Horizontal</option><option value="0.75">Vertical</option></select></label><button id="rot">Girar 90°</button><button id="crop">Guardar recorte</button></div><button id="edit">Editar logo</button><button id="del">Eliminar logo</button></section>
+<h2>Moneda y categorías</h2><section><label class="fila">Símbolo (no convierte)<select id="mon"><option>ARS</option><option>USD</option><option>EUR</option></select></label><div class="fila"><input id="ncat" placeholder="Nueva categoría" maxlength="20"><button id="addcat">Agregar</button></div></section>
+<h2>Movimientos fijos</h2><section><ul id="fijos"></ul></section>
+<h2>Datos</h2><section><button id="csv">Exportar a Excel (CSV)</button><button id="exp">Descargar respaldo</button><label>Restaurar respaldo<input type="file" id="imp" accept=".json"></label></section>
+<h2>Ayuda</h2><section><button id="vertuto">Ver tutorial</button></section>
+<p class="pie">© 2026 Dylan Naim Caciabue. Todos los derechos reservados.</p></div>
+<div id="p5"><section><ul id="plista"></ul></section><button id="pnuevo">Nuevo presupuesto</button></div>
+</main>
+<nav><button data-p="p1" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Resumen</button><button data-p="p2"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Historial</button><button data-p="p3"><svg viewBox="0 0 24 24"><path d="M5 21V11M12 21V3M19 21v-7"/></svg>Análisis</button><button data-p="p4"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg>Ajustes</button><button data-p="p5"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg>Presupuesto</button></nav>
+<div id="toast" hidden><span>Movimiento borrado</span><button id="undo">Deshacer</button></div>
+<div id="hoja" class="modal" hidden><div><div class="cab"><button class="txt" id="cerrar">Cancelar</button><b>Movimiento</b><span style="width:70px"></span></div>
+<form id="f"><div class="seg" data-s="tipo"><button type="button" data-v="-1">Gasto</button><button type="button" data-v="1">Ingreso</button></div><select id="tipo" hidden><option value="1">Ingreso</option><option value="-1" selected>Gasto</option></select>
+<input id="monto" type="number" step="0.01" min="0.01" inputmode="decimal" placeholder="0,00" aria-label="Monto" required><input id="desc" placeholder="Descripción" required><select id="cat"></select><input id="fecha" type="date" required><label class="fila">Se repite cada mes<input type="checkbox" id="fijo"></label><button id="ok">Guardar</button></form>
+<div id="extra" hidden><button id="dup">Repetir hoy</button><button id="elim">Eliminar movimiento</button></div></div></div>
+<div id="ed" class="modal" hidden><div><div class="cab"><button class="txt" id="pcerrar">Listo</button><b>Presupuesto</b><button class="txt" id="pdel">Eliminar</button></div>
+<div class="seg" data-s="pv"><button data-v="e">Editar</button><button data-v="v">Vista previa</button></div><select id="pv" hidden><option>e</option><option>v</option></select>
+<div id="pedit"><input id="pnom" placeholder="Nombre del presupuesto"><input id="pmes" type="month" aria-label="Mes"><div id="pitems"></div><p id="ptot"></p><button id="ptraer">Traer movimientos del mes</button><button id="pdup">Duplicar al mes siguiente</button></div>
+<div id="papel" class="papel" hidden></div><button id="pshare" hidden>Compartir imagen</button></div></div>
+<div id="tuto" class="modal" hidden><div><h2 id="tt"></h2><p id="tp"></p><button id="tsig">Siguiente</button><button class="txt" id="tsalt">Saltar</button></div></div>
 <script src="app.js"></script></body></html>
