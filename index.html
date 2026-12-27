@@ -1,0 +1,33 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mis cuentas</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#1f6f5c">
+<style>
+:root{--c:#1f6f5c;--on:#fff;--bg:#f4f6f5;--fg:#111;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+header{background:var(--c);color:var(--on);padding:calc(16px + env(safe-area-inset-top)) 16px 20px;text-align:center}
+#logo{max-width:90px;max-height:90px;border-radius:14px}h1{font-size:2.2rem;margin:6px 0}
+main{max-width:520px;margin:auto;padding:12px}section{background:var(--card);color:var(--fg);border-radius:12px;padding:14px;margin-bottom:12px}
+input,select,button{font:inherit;padding:10px;border-radius:8px;border:1px solid #8886;width:100%;margin:4px 0;background:var(--card);color:var(--fg)}
+input[type=color]{height:56px;padding:4px}button{background:var(--c);color:var(--on);border:0;cursor:pointer}
+.r{display:flex;gap:8px}li{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #8883}li span{flex:1;overflow-wrap:anywhere}li button{width:auto}ul{list-style:none;padding:0}
+canvas{width:100%;max-width:300px;display:block;margin:auto;border:1px dashed #888;touch-action:none;cursor:move}[hidden]{display:none}
+</style></head><body>
+<header><img id="logo" alt="Logo" hidden><h1 id="saldo"></h1><div id="res"></div></header>
+<main>
+<section><form id="f">
+<select id="tipo"><option value="1">Ingreso</option><option value="-1">Gasto</option></select>
+<input id="desc" placeholder="Descripción" required><input id="monto" type="number" step="0.01" min="0.01" placeholder="Monto" required>
+<input id="fecha" type="date" required><button id="ok">Guardar movimiento</button></form></section>
+<section><h2>Movimientos</h2><ul id="lista"></ul></section>
+<section><details><summary>Ajustes</summary>
+<h3>Color de la app</h3><input type="color" id="c">
+<h3>Color de fondo</h3><input type="color" id="bg">
+<h3>Logo</h3><input type="file" id="file" accept="image/*">
+<div id="editor" hidden><p>Arrastra para encuadrar.</p><canvas id="cv" width="300" height="300"></canvas>
+<label>Zoom<input type="range" id="z" min="0.2" max="4" step="0.01" value="1"></label>
+<label>Forma<select id="prop"><option value="1">Cuadrado</option><option value="1.777">Horizontal</option><option value="0.75">Vertical</option></select></label>
+<button id="rot" type="button">Girar 90°</button><button id="crop" type="button">Guardar recorte</button></div>
+<button id="edit">Editar logo</button><button id="del">Eliminar logo</button>
+<h3>Copia de respaldo</h3><button id="exp">Descargar respaldo</button><label>Restaurar<input type="file" id="imp" accept=".json"></label>
+</details></section></main>
+<script src="app.js"></script></body></html>
