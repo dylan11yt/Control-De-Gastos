@@ -14,7 +14,7 @@ h2{font-size:.82rem;font-weight:500;opacity:.55;margin:22px 16px 7px}
 section{background:var(--box);border-radius:14px;padding:6px 16px;overflow:hidden}
 input,select,button{font:inherit;width:100%;margin:4px 0;padding:12px;border:0;border-radius:12px;background:var(--page);color:var(--fg)}
 button{background:var(--c);color:var(--on);font-weight:600;cursor:pointer;border:1px solid color-mix(in srgb,var(--on) 35%,transparent);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}button:active{transform:scale(.96)}
-#mes,.fila input,.fila select,.fila button{width:auto}#buscar{background:#8882}input[type=range],input[type=file]{background:none;accent-color:var(--c)}
+#mes,.fila input,.fila select,.fila button{width:auto}#buscar{background:#8882}input[type=range],input[type=file],input[type=checkbox]{background:none;padding:0;accent-color:var(--c)}input[type=checkbox]{cursor:pointer}
 input[type=color]{width:44px!important;height:44px;padding:0;background:none}input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border-radius:50%;border:1px solid #8886}
 #mas{width:38px;height:38px;padding:0;border-radius:50%;font-size:1.6rem;line-height:1}
 .card{background:linear-gradient(145deg,var(--c),color-mix(in srgb,var(--c) 72%,gray));color:var(--on);border-radius:22px;padding:18px 20px;box-shadow:0 12px 28px #0003}
@@ -72,7 +72,7 @@ nav svg{display:block;width:24px;height:24px;margin:0 auto 2px;fill:none;stroke:
 <div id="extra" hidden><button id="dup">Repetir hoy</button><button id="elim">Eliminar movimiento</button></div></div></div>
 <div id="ed" class="modal" hidden><div><div class="cab"><button class="txt" id="pcerrar">Listo</button><b>Presupuesto</b><button class="txt" id="pdel">Eliminar</button></div>
 <div class="seg" data-s="pv"><button data-v="e">Editar</button><button data-v="v">Vista previa</button></div><select id="pv" hidden><option>e</option><option>v</option></select>
-<div id="pedit"><input id="pnom" placeholder="Nombre del presupuesto"><input id="pmes" type="month" aria-label="Mes"><div id="pitems"></div><p id="ptot"></p><button id="ptraer">Traer movimientos del mes</button><button id="pdup">Duplicar al mes siguiente</button></div>
+<div id="pedit"><input id="pnom" placeholder="Nombre del presupuesto"><label class="fila">Desde<input id="pini" type="date" aria-label="Fecha de inicio"></label><label class="fila">Plazo<select id="pplazo" aria-label="Plazo"><option value="7">Semanal (7 días)</option><option value="15">Quincenal (15 días)</option><option value="30" selected>Mensual (30 días)</option><option value="60">Bimestral (60 días)</option><option value="90">Trimestral (90 días)</option><option value="365">Anual (365 días)</option></select></label><small id="prango" style="text-align:center;margin:2px 0 8px"></small><label class="fila">Generar uno nuevo cada 30 días<input type="checkbox" id="pauto"></label><div id="pitems"></div><p id="ptot"></p><button id="ptraer">Traer movimientos del plazo</button><button id="pdup">Duplicar al plazo siguiente</button></div>
 <div id="papel" class="papel" hidden></div><button id="pshare" hidden>Compartir imagen</button></div></div>
 <div id="tuto" class="modal" hidden><div><h2 id="tt"></h2><p id="tp"></p><button id="tsig">Siguiente</button><button class="txt" id="tsalt">Saltar</button></div></div>
 <script src="app.js"></script></body></html>
